@@ -1,0 +1,15 @@
+<div>
+  <h2>Edit Comment</h2>
+
+  <%= form_with(model: [@post, @comment], local: true) do |f| %>
+    <div>
+      <%= f.label :body, "Comment:" %>
+      <%= f.text_area :body, rows: 4, required: true %>
+    </div>
+
+    <div>
+      <%= f.submit "Update Comment" %>
+      <%= link_to "Cancel", @post %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,27 @@
+<div class="post-show">
+  <!-- Post Title -->
+  <h1 class="post-title"><%= @post.title %></h1>
+
+  <!-- Post Content -->
+  <p class="post-content"><%= @post.content %></p>
+
+  <!-- Meta Info -->
+  <p class="post-metaa">
+    By <span class="post-author"><%= @post.user.name %></span> •
+    <%= time_ago_in_words(@post.created_at) %> ago
+  </p>
+
+  <!-- Actions -->
+  <div class="post-actions">
+    <% if user_signed_in? && @post.user == current_user %>
+      <%= link_to "Edit", edit_post_path(@post), class: "btn btn-edit" %>
+    <% end %>
+    <%= link_to "Back to Posts", posts_path, class: "btn btn-back" %>
+    <%= link_to "Download PDF", post_path(@post, format: :pdf), class: "btn btn-download" %>
+  </div>
+</div>
+
+<!-- Comments Section -->
+<div class="comments-section">
+  <%= render "comments/comment_section" %>
+</div>

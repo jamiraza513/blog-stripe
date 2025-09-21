@@ -1,0 +1,12 @@
+<%= form_with(model: [@post, Comment.new]) do |f| %>
+  <div>
+    <div>
+      <%= f.label :body, "Add a comment:" %>
+      <%= f.text_area :body, rows: 3, placeholder: "Write your comment...", required: true %>
+    </div>
+
+    <div>
+      <%= f.submit "Post Comment" %>
+    </div>
+  </div>
+<% end %>

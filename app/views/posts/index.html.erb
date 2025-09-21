@@ -1,0 +1,37 @@
+<div class="posts-page">
+
+  <% if user_signed_in? %>
+    <div class="posts-header">
+      <p class="welcome-text">Welcome, <%= current_user.name %>!</p>
+      <%= link_to "New Post", new_post_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <div class="post-card">
+        <h2 class="post-title"><%= post.title %></h2>
+        <p class="post-excerpt"><%= truncate(post.content, length: 150) %></p>
+        <p class="post-meta">
+          By <span class="author"><%= post.user.name %></span> • <%= post.created_at.strftime("%B %d, %Y") %>
+        </p>
+
+        <div class="post-actions">
+          <!-- View Post Button -->
+          <%= link_to "View Post", post_path(post), class: "btn btn-view" %>
+
+          <!-- Delete Button only for logged-in users -->
+          <% if user_signed_in? && post.user == current_user %>
+            <%= button_to "Delete", post_path(post), method: :delete,
+                          data: { confirm: "Are you sure?" },
+                          class: "btn btn-danger" %>
+          <% end %>
+        </div>
+
+      </div>
+    <% end %>
+  <% else %>
+    <p class="no-posts">No posts yet. Be the first to create one!</p>
+  <% end %>
+
+</div>

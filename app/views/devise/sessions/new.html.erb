@@ -1,0 +1,40 @@
+<div class="login-page">
+  <div class="login-container">
+
+    <h2 class="login-title">Log in</h2>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "login-form" }) do |f| %>
+
+      <!-- Email -->
+      <div class="for m-group">
+        <%= f.label :email, class: "form-label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input" %>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <%= f.label :password, class: "form-label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "form-input" %>
+      </div>
+
+      <!-- Remember Me -->
+      <% if devise_mapping.rememberable? %>
+        <div class="form-group remember-me">
+          <%= f.check_box :remember_me, class: "form-checkbox" %>
+          <%= f.label :remember_me, class: "form-label-inline" %>
+        </div>
+      <% end %>
+
+      <!-- Submit -->
+      <div class="form-group">
+        <%= f.submit "Log in", class: "btn-submit" %>
+      </div>
+    <% end %>
+
+    <!-- Links -->
+    <div class="login-links">
+      <%= render "devise/shared/links" %>
+    </div>
+
+  </div>
+</div>
