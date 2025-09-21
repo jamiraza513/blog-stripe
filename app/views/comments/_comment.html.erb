@@ -1,0 +1,24 @@
+<div class="max-w-2xl mx-auto mt-6 space-y-4">
+  <h2 class="text-xl font-semibold mb-2">Comments</h2>
+
+  <% @post.comments.each do |comment| %>
+    <div class="bg-white p-4 rounded-lg shadow-md flex justify-between items-start border border-gray-200">
+
+      <!-- Comment content -->
+      <div>
+        <p class="text-gray-800"><strong><%= comment.user.name %>:</strong> <%= comment.body %></p>
+        <p class="text-sm text-gray-500 mt-1"><%= time_ago_in_words(comment.created_at) %> ago</p>
+      </div>
+
+      <!-- Delete button -->
+      <% if user_signed_in? && (@post.user == current_user || comment.user == current_user) %>
+        <%= link_to "Edit", edit_post_comment_path(@post, comment),
+                    class: "bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 shadow transition duration-300" %>
+        <%= button_to "Delete", post_comment_path(@post, comment),
+                    method: :delete,
+                    data: { confirm: "Are you sure?" },
+                    class: "ml-4 bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 shadow transition duration-300" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
