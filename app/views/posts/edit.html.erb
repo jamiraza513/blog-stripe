@@ -1,3 +1,11 @@
-<%= render "form" %>
+<div class="post-form-page">
+  <div class="post-form-container">
 
-<%= link_to "Back", posts_path %>
+    <%= render "form" %>
+
+    <div class="post-back">
+      <%= link_to "Back", posts_path, class: "back-link" %>
+    </div>
+
+  </div>
+</div>
